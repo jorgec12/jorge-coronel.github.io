@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jorge Nicolás Coronel Corzo - Administrador de Sistemas y Redes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0f766e;
+            --secondary-color: #14b8a6;
+            --accent-color: #f97316;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--light-bg);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 4rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(15, 118, 110, 0.2);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .hero {
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero .tagline {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .contact-links a:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 3rem 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2.5rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            border-left: 5px solid var(--secondary-color);
+            line-height: 1.8;
+            color: var(--text-secondary);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+        }
+
+        .project-card:hover {
+            border-color: var(--secondary-color);
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .project-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.4rem 0.9rem;
+            border-radius: 0.4rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.1), rgba(20, 184, 166, 0.1));
+            color: var(--primary-color);
+            padding: 0.35rem 0.75rem;
+            border-radius: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--secondary-color);
+        }
+
+        .category-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin: 2.5rem 0 1.5rem 0;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 1.75rem;
+            border-radius: 0.8rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: var(--secondary-color);
+            box-shadow: 0 8px 20px rgba(20, 184, 166, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .certifications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            border: 2px solid var(--secondary-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            box-shadow: 0 15px 40px rgba(20, 184, 166, 0.2);
+            transform: scale(1.05);
+        }
+
+        .cert-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 12px rgba(20, 184, 166, 0.2));
+        }
+
+        .cert-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-issuer {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border-top: 3px solid var(--secondary-color);
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-icons a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 50%;
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .highlight {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .contact-links {
+                gap: 1rem;
+            }
+
+            .contact-links a {
+                font-size: 0.85rem;
+                padding: 0.6rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                padding: 1.5rem;
+            }
+        }
+
+        .badge-aws {
+            background: #FF9900;
+            color: white;
+            padding: 0.35rem 0.8rem;
+            border-radius: 0.4rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="hero">
+                <h1>Jorge Nicolás Coronel Corzo</h1>
+                <p class="subtitle">Administrador de Sistemas y Redes ASIX2</p>
+                <p class="tagline">Infraestructura | Networking | Linux | Cloud | Virtualización | Containerización</p>
+                <div class="contact-links">
+                    <a href="mailto:jorgecoronelcorzo@hotmail.com">📧 Email</a>
+                    <a href="tel:+34635950382">📱 +34 635 950 382</a>
+                    <a href="https://linkedin.com/in/jorge-nicolas-coronel-corzo-63ab81210" target="_blank">💼 LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre mí</h2>
+            <div class="about-content">
+                <p>Especialista en administración de infraestructuras empresariales con sólida experiencia práctica en <span class="highlight">Linux (Ubuntu Server/Desktop)</span>, <span class="highlight">Windows Server</span>, sistemas de almacenamiento, servicios de directorio y virtualización.</p>
+                <p style="margin-top: 1rem;">He diseñado e implementado soluciones completas de <span class="highlight">networking empresarial</span>, almacenamiento escalable con iSCSI/TrueNAS, servicios web con <span class="highlight">Docker y Apache</span>, y arquitecturas cloud con <span class="highlight">AWS</span> y alta disponibilidad. Experiencia comprobada en configuración de servidores DNS, Exchange Server con Certificate Authority, y proyectos colaborativos de infraestructura compleja.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" style="background: linear-gradient(135deg, rgba(15, 118, 110, 0.05), rgba(20, 184, 166, 0.05));">
+        <div class="container">
+            <h2 class="section-title">Certificaciones & Formación</h2>
+            <div class="certifications">
+                <div class="cert-card">
+                    <img src="https://raw.githubusercontent.com/jorge-coronel/portfolio/main/aws-badge.png" alt="AWS Academy Cloud Foundations" class="cert-image">
+                    <div class="badge-aws">AWS ACADEMY</div>
+                    <p class="cert-name">Cloud Foundations</p>
+                    <p class="cert-issuer">AWS Academy Graduate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Proyectos & Experiencia</h2>
+
+            <h3 class="category-title">🐧 Linux & Servicios</h3>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <span class="project-badge">Linux</span>
+                    <div class="project-title">Ubuntu Server & Desktop</div>
+                    <p class="project-desc">Administración completa de servidores Linux, gestión de servicios, configuración de redes, permisos y optimización de rendimiento en entornos de producción y laboratorio.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Ubuntu Server</span>
+                        <span class="tech-tag">Ubuntu Desktop</span>
+                        <span class="tech-tag">Bash</span>
+                        <span class="tech-tag">SSH</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-badge">Servicios</span>
+                    <div class="project-title">DNS Server</div>
+                    <p class="project-desc">Implementación y configuración de servidor DNS con gestión de registros (A, AAAA, CNAME, MX), resolución de nombres y configuración de zonas maestras y esclavas.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">BIND/DNS</span>
+                        <span class="tech-tag">Resolución de nombres</span>
+                        <span class="tech-tag">Zonas DNS</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-badge">Multimedia</span>
+                    <div class="project-title">Servidor Streaming</div>
+                    <p class="project-desc">Implementación de servidor multimedia en Linux para distribución de contenido de audio y vídeo con gestión de ancho de banda y múltiples clientes simultáneos.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Streaming</span>
+                        <span class="tech-tag">Multimedia</span>
+                        <span class="tech-tag">Linux</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-badge">Contenedores</span>
+                    <div class="project-title">Docker & Containerización</div>
+                    <p class="project-desc">Creación y despliegue de contenedores Docker, gestión de imágenes, orquestación básica y automatización de aplicaciones en entornos aislados.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">Containers</span>
+                        <span class="tech-tag">Docker Compose</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-badge">Web</span>
+                    <div class="project-title">Apache Virtual Hosts</div>
+                    <p class="project-desc">Configuración de servidor web Apache con virtual hosts para múltiples sitios intranet, gestión de módulos, SSL/TLS y proxy reverso.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Apache</span>
+                        <span class="tech-tag">Virtual Hosts</span>
+                        <span class="tech-tag">SSL/TLS</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-title">🪟 Windows Server & Servicios Empresariales</h3>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <span class="project-badge">Servicios</span>
+                    <div class="project-title">Active Directory + Exchange Server</div>
+                    <p class="project-desc">Implementación de Servidor AC (Certificate Authority) con infraestructura PKI completa, integración con Exchange Server para email empresarial seguro y gestión de identidades centralizadas.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Active Directory</span>
+                        <span class="tech-tag">Certificate Authority</span>
+                        <span class="tech-tag">Exchange Server</span>
+                        <span class="tech-tag">PKI</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-badge">Almacenamiento</span>
+                    <div class="project-title">Sistema iSCSI TrueNAS</div>
+                    <p class="project-desc">Implementación de almacenamiento compartido mediante iSCSI con TrueNAS, configurado en Windows Server y Ubuntu Server para acceso centralizado de datos con alta disponibilidad.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">iSCSI</span>
+                        <span class="tech-tag">TrueNAS</span>
+                        <span class="tech-tag">Windows Server</span>
+                        <span class="tech-tag">Ubuntu Server</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-badge">Infraestructura</span>
+                    <div class="project-title">Router Cisco RG8 (1921)</div>
+                    <p class="project-desc">Configuración completa de perimetral con NAT/PAT, ACLs extendidas para control inter-VLAN, enrutamiento dinámico e implementación de IPv6 con SLAAC y GUA.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Cisco IOS</span>
+                        <span class="tech-tag">NAT/PAT</span>
+                        <span class="tech-tag">ACL</span>
+                        <span class="tech-tag">IPv6</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-title">☁️ Cloud & Virtualización</h3>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <span class="project-badge">Cloud</span>
+                    <div class="project-title">AWS VPC Arquitectura Completa</div>
+                    <p class="project-desc">Arquitectura multi-subnet con Load Balancer, Auto Scaling Group, AMI personalizada, Launch Templates y bases de datos RDS con alta disponibilidad.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">AWS</span>
+                        <span class="tech-tag">VPC</span>
+                        <span class="tech-tag">ELB</span>
+                        <span class="tech-tag">RDS</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-badge">Virtualización</span>
+                    <div class="project-title">Proxmox Infrastructure</div>
+                    <p class="project-desc">Despliegue y gestión de máquinas virtuales en Proxmox, sincronización de datos, backup automático en AWS y alta disponibilidad para laboratorios de redes.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Proxmox</span>
+                        <span class="tech-tag">KVM</span>
+                        <span class="tech-tag">Backup</span>
+                        <span class="tech-tag">AWS</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-badge">Remoto</span>
+                    <div class="project-title">RDP & Administración Remota</div>
+                    <p class="project-desc">Configuración avanzada de Remote Desktop Protocol en Windows 11/Server, resolución de problemas de conectividad y optimización de TermService.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">RDP</span>
+                        <span class="tech-tag">PowerShell</span>
+                        <span class="tech-tag">Windows</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-title">👥 Proyectos Colaborativos</h3>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <span class="project-badge">Grupo</span>
+                    <div class="project-title">Proyecto Group 8 (M3970)</div>
+                    <p class="project-desc">Arquitectura de red empresarial completa coordinada con otros grupos, implementando conectividad segura, enrutamiento inter-VLAN y sincronización con equipos de trabajo.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Networking</span>
+                        <span class="tech-tag">Routing</span>
+                        <span class="tech-tag">Seguridad</span>
+                        <span class="tech-tag">Cisco</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-badge">Servicios</span>
+                    <div class="project-title">Microsoft 365 & Dropbox</div>
+                    <p class="project-desc">Implementación de soluciones corporativas completas: email con Exchange, almacenamiento en nube con Dropbox y gestión de identidades centralizada.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Microsoft 365</span>
+                        <span class="tech-tag">Exchange</span>
+                        <span class="tech-tag">Dropbox</span>
+                        <span class="tech-tag">Active Directory</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">Habilidades Técnicas</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🐧</div>
+                    <div class="skill-name">Linux Admin</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔗</div>
+                    <div class="skill-name">Networking</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">☁️</div>
+                    <div class="skill-name">AWS</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🪟</div>
+                    <div class="skill-name">Windows Server</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">📦</div>
+                    <div class="skill-name">Docker</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔒</div>
+                    <div class="skill-name">Seguridad</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">💾</div>
+                    <div class="skill-name">Almacenamiento</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <div class="skill-name">Apache/Web</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Gracias por visitar mi portafolio</p>
+            <div class="social-icons">
+                <a href="mailto:jorgecoronelcorzo@hotmail.com" title="Email">✉</a>
+                <a href="https://linkedin.com/in/jorge-nicolas-coronel-corzo-63ab81210" target="_blank" title="LinkedIn">in</a>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.8;">© 2024 Jorge Nicolás Coronel Corzo | ASIX2 - Especialista en Infraestructura y Sistemas</p>
+        </div>
+    </footer>
+</body>
+</html>
