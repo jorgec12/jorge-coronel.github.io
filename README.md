@@ -1,2 +1,2 @@
-# jorge-coronel.github.io
+# jorgec12.github.io
 Portafolio profesional - Administrador de Sistemas y Redes
